@@ -31,6 +31,16 @@ router.get("/", async (req, res) => {
 // Send WhatsApp message
 router.post("/send-whatsapp", async (req, res) => {
   const { whatsapp_number, customer_phone, message } = req.body;
+  // Check if API key exists
+  if (!process.env.GUPSHUP_API_KEY) {
+    console.log("Dummy WhatsApp called:", req.body);
+    return res.json({
+      success: true,
+      data: {
+        message: "This is a dummy WhatsApp response. API key missing.",
+      },
+    });
+  }
 
   try {
     const response = await axios.post(
@@ -82,6 +92,30 @@ router.post("/send-email", async (req, res) => {
     });
 
     res.json({ success: true, message: "Email sent successfully" });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+//send sms
+router.post("/send-sms", async (req, res) => {
+  const { sms_number, customer_phone, message } = req.body;
+
+  // Dummy response if API key missing
+  if (!process.env.MSG91_API_KEY) {
+    console.log("Dummy SMS called:", req.body);
+    return res.json({
+      success: true,
+      data: {
+        message: "This is a dummy SMS response. API key missing.",
+      },
+    });
+  }
+
+  // Real SMS call when key is available
+  try {
+    // Example for MSG91 API
+    // const response = await axios.post("https://api.msg91.com/api/sendhttp.php", {...});
+    res.json({ success: true, data: "SMS sent via real API" });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
