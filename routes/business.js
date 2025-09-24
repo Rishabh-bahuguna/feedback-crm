@@ -14,6 +14,9 @@ router.post("/create", async (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+router.get("/hello", (req, res) => {
+  res.json({ success: true, message: "Business route is working" });
+});
 
 // Get all businesses
 router.get("/", async (req, res) => {
