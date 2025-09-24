@@ -64,38 +64,47 @@ router.post("/send-whatsapp", async (req, res) => {
 });
 
 // Send Email
-router.post("/send-email", async (req, res) => {
-  const nodemailer = require("nodemailer");
-  const {
-    email_from,
-    to_email,
-    subject,
-    text,
-    smtp_host,
-    smtp_user,
-    smtp_pass,
-  } = req.body;
+// Email dummy
+router.post(
+  "/send-email",
+  async (req, res) => {
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      return res.json({ success: true, message: "Dummy Email sent." });
+    }
+  },
+  router.post("/send-email", async (req, res) => {
+    const nodemailer = require("nodemailer");
+    const {
+      email_from,
+      to_email,
+      subject,
+      text,
+      smtp_host,
+      smtp_user,
+      smtp_pass,
+    } = req.body;
 
-  try {
-    let transporter = nodemailer.createTransport({
-      host: smtp_host,
-      port: 587,
-      secure: false,
-      auth: { user: smtp_user, pass: smtp_pass },
-    });
+    try {
+      let transporter = nodemailer.createTransport({
+        host: smtp_host,
+        port: 587,
+        secure: false,
+        auth: { user: smtp_user, pass: smtp_pass },
+      });
 
-    await transporter.sendMail({
-      from: email_from,
-      to: to_email,
-      subject: subject,
-      text: text,
-    });
+      await transporter.sendMail({
+        from: email_from,
+        to: to_email,
+        subject: subject,
+        text: text,
+      });
 
-    res.json({ success: true, message: "Email sent successfully" });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
+      res.json({ success: true, message: "Email sent successfully" });
+    } catch (err) {
+      res.status(500).json({ success: false, error: err.message });
+    }
+  })
+);
 //send sms
 router.post("/send-sms", async (req, res) => {
   const { sms_number, customer_phone, message } = req.body;
