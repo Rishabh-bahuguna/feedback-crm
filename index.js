@@ -36,3 +36,6 @@ app.use("/api/business", businessRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/campaigns", campaignRoutes);
 app.use("/api/feedback", feedbackRoutes);
+app.get("/", (req, res) => {
+  res.send("🎉 Feedback SaaS Backend is running on Render!");
+});
